@@ -1,0 +1,16 @@
+CREATE DATABASE academy;
+USE academy;
+CREATE TABLE courses (course_id INT PRIMARY KEY AUTO_INCREMENT,course_name VARCHAR(100) NOT NULL,duration VARCHAR(50));
+CREATE TABLE students (student_id INT PRIMARY KEY AUTO_INCREMENT,full_name VARCHAR(100) NOT NULL,email VARCHAR(100) NOT NULL UNIQUE,age INT,course_id INT,FOREIGN KEY (course_id)REFERENCES courses(course_id));
+INSERT INTO courses (course_name, duration)VALUES('Java', '3 Months'),('Python', '2 Months'),('Web Development', '4 Months');
+INSERT INTO students (full_name, email, age, course_id)VALUES('Rahul Sharma', 'rahul@gmail.com', 22, 1),('Priya Patel', 'priya@gmail.com', 21, 2),('Amit Kumar', 'amit@gmail.com', 24, 1),('Sneha Singh', 'sneha@gmail.com', 20, 3),('Rohan Mehta', 'rohan@gmail.com', 23, 2),('Neha Shah', 'neha@gmail.com', 22, 3);
+SELECT * FROM students;
+SELECT students.student_id, students.full_name, students.email, students.age, courses.course_name FROM students INNER JOIN courses ON students.course_id = courses.course_id;
+SELECT *FROM students WHERE email = 'rahul@gmail.com';
+SELECT students.full_name, students.email, courses.course_name FROM students INNER JOIN courses ON students.course_id = courses.course_id WHERE courses.course_name = 'Java';
+SELECT *FROM students ORDER BY age ASC;
+SELECT *FROM students ORDER BY age DESC;
+SELECT courses.course_name, COUNT(students.student_id) AS total_students FROM courses LEFT JOIN students ON courses.course_id = students.course_id GROUP BY courses.course_id;
+ALTER TABLE students ADD COLUMN course VARCHAR(100);
+DESCRIBE students;
+select * from students;
